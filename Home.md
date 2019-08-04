@@ -1,3 +1,3 @@
 Welcome to the peof wiki!!
 
-[Sample diagram](https://docs.google.com/drawings/d/1fnCUdXdqoR6bLt-ZANqg5cH9vfmtwSC0-piy6Ct3IQ4)
+[Sample diagram](https://docs.google.com/drawings/d/e/2PACX-1vT9HKM-ftm_xrjJ4F2ddjF_qkuWvSbG6mKbgMw_ocDYYC8Z9s1nJz3ivbwkMG60TrUUwuEXU98uIYD6/pub?w=960&h=720)
