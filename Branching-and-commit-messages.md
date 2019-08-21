@@ -1,7 +1,7 @@
 # Branch name
 To allow CircleCI to run particular CI workflows use the following branch naming convention
 
-[component name]/[issue number]/[number incremented for each branch for the issue]
+```[component name]/issue-[issue number]/[number incremented for each branch for the issue]```
 
 **Example:**
 
