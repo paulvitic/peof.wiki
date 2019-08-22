@@ -1,6 +1,9 @@
 CloudFormation templates under *peof/.aws* directory are used to create ECS clusters, 
 load balancers and container deployment to AWS ECS.
 
+#### To Test
+Copy the ELB DNS name paste it into a new browser window.
+
 ### References
 1. [AWS CLI Reference](https://docs.aws.amazon.com/cli/latest/reference/)
 1. [CloudFormation - Using the AWS Command Line Interface](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-using-cli.html)
