@@ -1,0 +1,77 @@
+@startuml
+|GitHub|
+:commit to feature branch;
+note left
+To allow CircleCI to run particular workflows use
+the following feature branch naming convention:
+====
+[comp. name]/issue-[issue no]/[branch no]
+====
+<b>Example:</b>
+organization-ui/issue-7/1
+end note
+
+|#AntiqueWhite|CircleCi|
+:start feature branch flow;
+:run static code analysis;
+if (passed) then (yes)
+:run unit tests;
+  if (passed) then (yes)
+  :deploy integration test environment;
+  note left
+  secondary CircleCI containers of
+  backing services such as
+  MongoDB, RabbitMQ etc.
+  end note
+  :run integration tests;
+    if (passed) then (yes)
+    :deploy automated test environment;
+    note left
+    secondary CircleCI containers of,
+    latest versions of your domain services and,
+    stubs for non-domain services perhaps
+    as a Pact server container.
+    end note
+    :run functional tests;
+      if (passed) then (yes)
+      :deploy to manual test environment;
+      |AWS|
+      :run manual tests;
+      |CircleCi|
+      :enter manual test result;
+        if (passed) then (yes)
+        |GitHub|
+        :create PR to master;
+          if (passed) then (yes)
+          :merge to master;
+          |CircleCi|
+          :start master branch flow;
+          :deploy to staging environment;
+          |AWS|
+          :run UAT;
+          |CircleCi|
+          :enter UAT result;
+            if (passed) then (yes)
+            :deploy to production environment;
+            |AWS|
+            stop
+            |GitHub|
+            else (no)
+            endif
+          else (no)
+          stop
+          endif
+        else (no)
+        endif
+      else (no)
+      endif
+    else (no)
+    endif
+  else (no)
+  endif
+else (no)
+endif
+:failed;
+stop
+
+@enduml
