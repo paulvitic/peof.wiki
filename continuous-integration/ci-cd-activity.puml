@@ -1,9 +1,14 @@
 @startuml
+|Notes|
+note left
+end note
 |#OldLace|GitHub|
 :commit to feature branch;
+|Notes|
 note left
-To allow CircleCI to run particular workflows use
-the following feature branch naming convention:
+To allow CircleCI to run particular
+workflows use the following feature
+branch naming convention:
 ====
 [comp. name]/issue-[issue no]/[branch no]
 ====
@@ -18,20 +23,24 @@ if (passed) then (yes)
 :run unit tests;
   if (passed) then (yes)
   :deploy integration test environment;
+  |Notes|
   note left
   secondary CircleCI containers of
   backing services such as
   MongoDB, RabbitMQ etc.
   end note
+  |#Physical|CircleCi|
   :run integration tests;
     if (passed) then (yes)
     :deploy automated test environment;
+    |Notes|
     note left
     secondary CircleCI containers of,
     latest versions of your domain services and,
     stubs for non-domain services perhaps
     as a Pact server container.
     end note
+    |#Physical|CircleCi|
     :run functional tests;
       if (passed) then (yes)
       :deploy to manual test environment;
