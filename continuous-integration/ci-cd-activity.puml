@@ -53,7 +53,6 @@ if (passed) then (yes)
           :enter UAT result;
             if (passed) then (yes)
             :deploy to production environment;
-            |AWS|
             stop
             |GitHub|
             else (no)
