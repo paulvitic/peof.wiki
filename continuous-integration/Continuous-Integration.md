@@ -11,3 +11,6 @@ In order to be used as a primary container on CircleCI, a custom Docker image mu
 * tar
 * gzip
 * ca-certificates
+
+
+![plant UML diagram](https://github.com/paulvitic/peof/wiki/continuous-integration/ci_cd_activity.svg)

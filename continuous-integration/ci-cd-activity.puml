@@ -1,5 +1,5 @@
 @startuml
-|GitHub|
+|#OldLace|GitHub|
 :commit to feature branch;
 note left
 To allow CircleCI to run particular workflows use
@@ -11,7 +11,7 @@ the following feature branch naming convention:
 organization-ui/issue-7/1
 end note
 
-|#AntiqueWhite|CircleCi|
+|#Physical|CircleCi|
 :start feature branch flow;
 :run static code analysis;
 if (passed) then (yes)
@@ -35,7 +35,7 @@ if (passed) then (yes)
     :run functional tests;
       if (passed) then (yes)
       :deploy to manual test environment;
-      |AWS|
+      |#PowderBlue|AWS|
       :run manual tests;
       |CircleCi|
       :enter manual test result;
