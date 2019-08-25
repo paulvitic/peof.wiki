@@ -28,6 +28,11 @@ if (passed) then (yes)
   secondary CircleCI containers of
   backing services such as
   MongoDB, RabbitMQ etc.
+  Alternatively run integration tests
+  with some container test library
+  such as testcontainers.org (Java)
+  w/o depending on CircleCI backing
+  service containers.
   end note
   |#Physical|CircleCi|
   :run integration tests;
@@ -36,9 +41,9 @@ if (passed) then (yes)
     |Notes|
     note left
     secondary CircleCI containers of,
-    latest versions of your domain services and,
-    stubs for non-domain services perhaps
-    as a Pact server container.
+    latest versions of your domain services
+    and, stubs for non-domain services
+    perhaps as a Wiremock container.
     end note
     |#Physical|CircleCi|
     :run functional tests;
