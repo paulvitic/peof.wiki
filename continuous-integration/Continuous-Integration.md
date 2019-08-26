@@ -19,11 +19,17 @@ In order to be used as a primary container on CircleCI, a custom Docker image mu
 
 To setup continuous deployment on a sub-tree of the repository
 
-1. Add and application to Heroku, e.g. framework-ui-staging
-1. Add remote to your local git using the url of the Heroku app remote repo e.g. \
-```git remote add framework-ui-staging https://git.heroku.com/framework-ui-staging.git```
-1. Push changes of sub-tree to Heroku remote repo, e.g. \
-```git subtree push --prefix framework-ui framework-ui-staging master```  
+1. Add and application to Heroku, e.g. **staging-framework-ui** 
+1. Add remote to your local git repo using the url of the Heroku remote app repo e.g. \
+```git remote add staging-framework-ui https://git.heroku.com/staging-framework-ui.git```
+1. Push changes of local repo sub-tree to Heroku remote repo, e.g. \
+```git subtree push --prefix framework-ui staging-framework-ui master```  
 
-You can additionally control the deployment by creating **Procfile** at the
-root of your sub-tree, but more reading is required to understand how this works.
+You can additionally control the deployment by creating 
+[**Procfile**](https://devcenter.heroku.com/articles/procfile) at the
+root of your sub-tree, but more reading is required to learn the Heroku
+Procfile specification.
+
+Note: If using babel-node to start Node, then you will have to add the following
+config param to your Heroku app:\
+```NPM_CONFIG_PRODUCTION=false``` 
